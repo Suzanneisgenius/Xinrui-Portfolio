@@ -26,9 +26,6 @@ const DETAILS = {
       ['04 · Scope and limitations',
         'A joined return/index series, not original dollar prices. Descriptive analysis and retrospective evaluation; no causal explanation or dependable forecasting edge is established. Macro results are same-period associations, and forecast scores are retrospective. Data through <strong>2026-10-02</strong>; atlas presentation revision labels-2026-10-08.'],
     ],
-    context: 'The atlas tests how much a full-sample average obscures changes across periods.',
-    dashboard: 'projects/spy-ief/',
-    offline: 'projects/spy-ief/offline.html',
   },
 
   /* Guangzhou Futures internship, summer 2026. Method-level description only: code and account data
@@ -58,7 +55,7 @@ const DETAILS = {
       ],
       [
         '02 · Factor platform',
-        'The platform covers 54 commodity futures in five sectors. Data availability, signal formation and execution are timestamped separately, so a factor can only use what was known when the trade would have been placed; this rules out look-ahead bias by construction rather than by inspection. Eight fundamental factors were evaluated with IC and ICIR, quintile backtests and single-factor attribution under one fixed backtest contract: the same rebalancing rule, trading rule and cost assumptions for every factor, so results are comparable. The platform also automated the desk’s daily data checks.'
+        'The platform covers 54 commodity futures in five sectors. Data availability, signal formation and execution are timestamped separately, so a factor can only use what was known when the trade would have been placed; this rules out look-ahead bias by construction. Eight fundamental factors were evaluated with IC and ICIR, quintile backtests and single-factor attribution under one fixed backtest contract: the same rebalancing rule, trading rule and cost assumptions for every factor, so results are comparable. The platform also automated the desk’s daily data checks.'
       ],
       [
         '03 · NAV risk monitor',
@@ -70,11 +67,11 @@ const DETAILS = {
       ],
       [
         '05 · What stays private',
-        'Nothing on this page comes from the firm’s data. The platform was calibrated on the desk’s own history and the monitor on live account histories my supervisor supplied; the code, those series and every figure derived from them stay with the firm. The methods are described in outline only, and the core algorithms, including the exact factor definitions, the signal-combination logic and the full rule set behind the alerts, are deliberately left out. What is shown here is the design and the reasoning, and the demo workbench runs that design on generated accounts only. The same discipline runs through the public projects on this site, on public data: timestamping what was known when, calibrating a rule against what followed its signals, measuring the error around an estimate, and keeping the watch level apart from the act level. The monitor is a backtest and alerting tool, not a trading recommendation; its thresholds reflect the accounts it was calibrated on and should be re-set as the desk’s history grows.'
+        'Nothing on this page comes from the firm’s data. The platform was calibrated on the desk’s own history and the monitor on live account histories my supervisor supplied; the code and those series stay with the firm. The methods are described in outline only, and the core algorithms, including the exact factor definitions, the signal-combination logic and the full rule set behind the alerts, are deliberately left out. What is shown here is the design and the reasoning, and the demo workbench runs that design on generated accounts only. The same discipline runs through the public projects on this site, on public data: timestamping what was known when, calibrating a rule against what followed its signals, measuring the error around an estimate, and keeping the watch level apart from the act level. The monitor is a backtest and alerting tool, not a trading recommendation; its thresholds reflect the accounts it was calibrated on and should be re-set as the desk’s history grows.'
       ],
       [
         '06 · What I took from the summer',
-        'Two lessons, one from each system. On the platform, an equal-weight vote of all eight factors trailed the best single factor in every sector. Working out why, through cross-factor correlations, alternative weights and orthogonalization, taught me to ask what a factor measures, what it assumes and what it adds before trusting its backtest. On the monitor, the useful signal was never the level of net value but the change in its slope: an account that is still rising can already be slowing, and that is the moment to look. Building a tool that other people would act on also taught me to label what was verified and what was not, and to keep the “watch” level separate from the “act” level so that an alert is a reason to think, not an instruction.'
+        'Two lessons, one from each system. On the platform, an equal-weight vote of all eight factors trailed the best single factor in every sector. Working out why, through cross-factor correlations, alternative weights and orthogonalization, taught me to ask what a factor measures, what it assumes and what it adds before trusting its backtest. On the monitor, the useful signal was the change in the slope of net value: an account that is still rising can already be slowing, and that is the moment to look. Building a tool that other people would act on also taught me to label what was verified and what was not, and to keep the “watch” level separate from the “act” level, so an alert gives the desk a reason to look and leaves the decision with them.'
       ]
     ],
   },
@@ -92,7 +89,6 @@ const DETAILS = {
     screenshot: 'images/olist-delivery-diagnostics.jpg',
     screenshotSize: [1280, 800],
     screenshotAlt: 'The project site, overview page: four questions, from which orders to check first to the mathematics of the promise, with the top-10% picks catching 34.2% of late orders in the monthly-refit view',
-    dashboard: 'https://suzanneisgenius.github.io/olist-delivery-promises/',
     metrics: [
       { label: 'Expected loss, quantile promise vs mean', value: '34% lower', note: 'Whole-day promise at a 90% target, equivalent to a 9:1 late-to-early cost ratio; 12,045 validation orders.' },
       { label: 'On-time coverage, mean vs quantile', value: '65.5% → 91.4%', note: 'Share of orders arriving by the promised day, same 12,045 orders.' },
@@ -122,7 +118,7 @@ const DETAILS = {
       ],
       [
         '06 · Reflection',
-        'Lower loss did not mean a shorter promise. The gap came from how the calibration shift carried from one period to the next, which no loss metric on the training period could show. I learned to compare policies at matched reliability, to register the comparison before scoring, and to write the rounding rule down as a proof rather than a convention.'
+        'Lower loss did not mean a shorter promise. The gap came from how the calibration shift carried from one period to the next, which no loss metric on the training period could show. I learned to compare policies at matched reliability, to register the comparison before scoring, and to write the rounding rule down as a proof.'
       ]
     ],
   },
@@ -135,11 +131,10 @@ const DETAILS = {
     screenshot: 'images/malaria-overview-v3_8_4.jpg',
     screenshotSize: [1280, 803],
     screenshotAlt: 'Our v3.8.4 dashboard overview with seven sections and an interactive ITN-use map',
-    dashboard: 'malaria_dashboard_v3_8_4.html',
     metrics: [
       { label: 'Countries with poorest > richest ITN use', value: '28/45', note: 'Children’s ITN use in each country’s latest survey.' },
       { label: 'Adjusted country-level estimate', value: '−0.43%', note: 'Per 10-percentage-point higher children’s ITN use. Relative mortality difference; 95% CI −7.1% to +6.7%.' },
-      { label: 'Across 13 comparisons', value: 'No clear prediction improvement', statement: true, note: 'Under the conditional resampling check; this does not establish no effect.' },
+      { label: 'Across 13 comparisons', value: 'No clear prediction improvement', note: 'Under the conditional resampling check; this does not establish no effect.' },
       { label: 'DHS surveys', value: '159', note: 'Surveys with wealth-group estimates.' },
     ],
     sections: [

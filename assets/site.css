@@ -145,6 +145,11 @@ p a:hover, li a:hover, dd a:hover, .link:hover { text-decoration-color: var(--ac
   color: inherit; font: inherit; font-size: 13px; cursor: pointer; opacity: .75;
 }
 .cta .theme:hover { opacity: 1; }
+/* touch targets: the text stays small, an invisible box brings each hit area to 44px */
+.cta a, .cta .theme, .tabs a { position: relative; }
+.cta a::before { content: ""; position: absolute; inset: -11px -4px; }
+.cta .theme::before { content: ""; position: absolute; inset: -11px -8px -11px 0; }
+.tabs a::before { content: ""; position: absolute; inset: -6px -8px; }
 @media (max-width: 760px) {
   .pill { display: none; }
   .site-header { inset: 10px 0 auto 0; }
@@ -157,8 +162,8 @@ p a:hover, li a:hover, dd a:hover, .link:hover { text-decoration-color: var(--ac
   font-family: var(--mono); font-size: 12px; line-height: 1;
   z-index: 15;
 }
-.ghost a { color: var(--faint); transition: color 250ms var(--ease); }
-.ghost a:hover { color: var(--muted); }
+.ghost a { color: var(--muted); transition: color 250ms var(--ease); } /* --faint failed text contrast (1.8:1) */
+.ghost a:hover { color: var(--ink); }
 .ghost a[aria-current="true"] { color: var(--ink); }
 @media (max-width: 1100px) { .ghost { display: none; } }
 
@@ -180,15 +185,14 @@ p a:hover, li a:hover, dd a:hover, .link:hover { text-decoration-color: var(--ac
 @media (max-width: 720px) { .hero { padding-top: 100px; } .avatar { width: 104px; height: 104px; } .tabs { gap: 4px 18px; font-size: 15px; } }
 
 /* typing */
-.typed { white-space: pre-wrap; }
 .caret { display: inline-block; width: .5em; height: 1.05em; vertical-align: -0.15em; background: var(--accent); margin-left: 2px; animation: blink 1s steps(1) infinite; }
-.caret.done { animation: none; opacity: 0; transition: opacity 400ms ease 600ms; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .caret { display: none; } }
 
 /* ---------- hero buttons: one filled, one outlined, same pill as the header CTA ---------- */
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 .btn { display: inline-flex; align-items: center; height: 46px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--line); font-size: 15px; font-weight: 500; color: var(--ink);
+  text-decoration: none; /* the buttons sit in a <p>, so the prose-link underline would otherwise apply */
   transition: border-color 200ms var(--ease), opacity 200ms var(--ease); }
 .btn:hover { border-color: var(--ink); }
 .btn.primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -222,7 +226,7 @@ p a:hover, li a:hover, dd a:hover, .link:hover { text-decoration-color: var(--ac
 
 /* ---------- section head ---------- */
 .section-head { display: flex; align-items: baseline; gap: 20px; }
-.section-head .idx { font-family: var(--mono); font-size: 13px; color: var(--faint); }
+.intro { margin-top: 16px; max-width: 39em; }
 
 /* ---------- project list (numbered rows) ---------- */
 .project-list { margin-top: 40px; border-top: 1px solid var(--line); }
@@ -270,9 +274,8 @@ p a:hover, li a:hover, dd a:hover, .link:hover { text-decoration-color: var(--ac
 .site-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 /* ---------- detail page ----------
-   Centred wrap instead of the home page's left-offset column: exhibit and spec strip run the full
-   wrap, then the reading block splits into a lead column (question, conclusion, contents) and a
-   text column at a 39em measure. One column below 1024px. */
+   One centred wrap and one reading column: title, exhibit, spec strip, then the question, the
+   conclusion, "My part" and the sections, all at the full wrap width. No sidebar. */
 .detail { padding-top: 120px; }
 .detail .crumbs { display: flex; gap: 16px; align-items: baseline; }
 .detail .crumbs .back { font-size: 14px; color: var(--muted); }
@@ -283,7 +286,6 @@ p a:hover, li a:hover, dd a:hover, .link:hover { text-decoration-color: var(--ac
 /* exhibit first, then spec sheet, then the opening */
 .detail .exhibit .figure, .detail .exhibit .spy-figure { margin-top: 48px; }
 .spec { margin-top: 40px; border-top: 1px solid var(--line); }
-.about .spec { margin-top: 28px; }
 .spec-row { display: flex; flex-wrap: wrap; gap: 14px 40px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .spec-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .spec-l { font-family: var(--mono); font-size: 13px; letter-spacing: .01em; color: var(--muted); }
@@ -332,8 +334,6 @@ p a:hover, li a:hover, dd a:hover, .link:hover { text-decoration-color: var(--ac
 .detail .body .result-line { display: block; margin-top: 10px; }
 .detail .body .result-line:first-child { margin-top: 0; }
 
-@media (max-width: 560px) {  }
-
 table.plain { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
 table.plain th, table.plain td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.plain th { font-weight: 400; font-family: var(--mono); font-size: 13px; color: var(--muted); }
@@ -349,7 +349,7 @@ table.plain td.num em { font-style: normal; color: var(--muted); margin-left: 8p
 .side-arrow {
   position: fixed; top: 50%; transform: translateY(-50%); z-index: 15;
   display: flex; flex-direction: column; align-items: center; gap: 8px;
-  color: var(--faint); font-family: var(--mono); font-size: 12px;
+  color: var(--muted); font-family: var(--mono); font-size: 12px;
   transition: color 250ms var(--ease);
 }
 .side-arrow:hover { color: var(--ink); }
@@ -365,11 +365,13 @@ table.plain td.num em { font-style: normal; color: var(--muted); margin-left: 8p
 .pager .mono { display: block; margin-bottom: 2px; }
 
 code, pre { font-family: var(--mono); }
-pre.code { background: var(--code-bg); padding: 14px 16px; border-radius: 4px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
 
 /* ---------- SPY / IEF figure ---------- */
 .spy-figure { margin-top: 48px; }
 .spy-figure .t2 { max-width: 26em; }
+/* the figure script loads on demand; the empty slot holds roughly the figure's height so the page does not jump */
+.spy-slot:empty { aspect-ratio: 1108 / 706; }
+@media (max-width: 640px) { .spy-slot:empty { aspect-ratio: 330 / 590; } }
 .spy-inline-chart.spy-chart-mobile { display: none; }
 @media (max-width: 640px) { .spy-inline-chart.spy-chart-desktop { display: none; } .spy-inline-chart.spy-chart-mobile { display: block; } }
 .spy-plot { margin: 20px 0 0; }

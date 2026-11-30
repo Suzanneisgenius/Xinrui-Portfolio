@@ -1,4 +1,4 @@
-/* Xinrui Song — site script v4 (quant branch): router, detail renderer, typing, ghost nav. No dependencies. */
+/* Xinrui Song: site script v4 (quant branch): router, detail renderer, typing, ghost nav. No dependencies. */
 (function () {
   'use strict';
 
@@ -51,7 +51,8 @@
   function setTheme(t) {
     document.documentElement.dataset.theme = t;
     try { localStorage.setItem('xs-theme', t); } catch (e) {}
-    if (toggle) toggle.textContent = t === 'dark' ? 'Light' : 'Dark';
+    /* the accessible name contains the visible word, so voice control can target the button */
+    if (toggle) { toggle.textContent = t === 'dark' ? 'Light' : 'Dark'; toggle.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
   }
   if (toggle) toggle.addEventListener('click', e => { e.preventDefault(); setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); });
 
@@ -74,12 +75,13 @@
     tabs.forEach(a => { if (a.dataset.tab === key) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     const html = tpl.innerHTML.trim();
     term.hidden = false;
-    if (reduced() || opts.instant) { term.innerHTML = html; setTabsDisabled(false); return true; }
+    if (reduced() || opts.instant) { term.removeAttribute('aria-busy'); term.innerHTML = html; setTabsDisabled(false); return true; }
     const tmp = document.createElement('div'); tmp.innerHTML = html;
     const text = tmp.textContent;
     term.textContent = '';
     const caret = document.createElement('span'); caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true'); term.appendChild(caret);
     setTabsDisabled(true);
+    term.setAttribute('aria-busy', 'true'); /* screen readers hear the finished text once, not each typed character */
     let i = 0;
     const step = () => {
       if (my !== token) return;
@@ -89,6 +91,7 @@
         timer = setTimeout(step, text[i - 1] === '\n' ? 24 : 4);
       } else {
         term.innerHTML = html;
+        term.removeAttribute('aria-busy');
         setTabsDisabled(false);
       }
     };
@@ -111,10 +114,10 @@
       const d = DETAILS[p.id];
       return `<a class="project-row" href="#/${p.id}">
         <span class="idx">${pad2(i + 1)}<small>${esc(p.year)}</small></span>
-        <span>
+        <div>
           <h3 class="t2">${esc(d.title)}</h3>
           <p class="summary">${esc(p.summary)}</p>
-        </span>
+        </div>
         <div class="spec-row compact">
             <div class="spec-item"><span class="spec-l">Project</span><span class="spec-v">${esc(p.type)}</span></div>
             <div class="spec-item"><span class="spec-l">Tools</span><span class="spec-v">${esc(p.tools)}</span></div>
@@ -122,6 +125,30 @@
         </div>
       </a>`;
     }).join('');
+    /* the SPY/IEF figure is 480 KB, so it loads on demand; pointing at its row starts the download early */
+    const warm = e => { if (e.target.closest && e.target.closest('a[href="#/' + SPY_ID + '"]')) loadSpyFigure(); };
+    ['pointerover', 'focusin', 'touchstart'].forEach(t => list.addEventListener(t, warm, { passive: true }));
+  }
+
+  /* ---------- SPY / IEF figure, loaded only when its page is opened ---------- */
+  const SPY_ID = 'spy-ief-research-atlas';
+  let spyLoading = false, sectionScrollY = null;
+  function loadSpyFigure() {
+    if (window.SPY_FIGURE || spyLoading) return;
+    spyLoading = true;
+    const s = document.createElement('script');
+    s.src = 'assets/spy-figure.js';
+    s.onload = () => {
+      const slot = document.getElementById('spy-slot');
+      if (!slot || !window.SPY_FIGURE || slot.firstChild) return;
+      slot.innerHTML = window.SPY_FIGURE;
+      /* a direct link to a section was scrolled before the figure arrived: land on it again unless the reader has moved */
+      const m = location.hash.match(/^#\/[a-z0-9-]+\/([a-z0-9-]+)/);
+      const sec = m && document.getElementById('sec-' + m[1]);
+      if (sec && sectionScrollY !== null && Math.abs(window.scrollY - sectionScrollY) < 8) sec.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    s.onerror = () => { spyLoading = false; };
+    document.head.appendChild(s);
   }
 
   /* ---------- detail ---------- */
@@ -188,11 +215,11 @@
         : img;
       shot = `<figure class="figure">${inner}<figcaption>${esc(d.screenshotAlt || '')}</figcaption></figure>`;
     }
-    if (id === 'spy-ief-research-atlas' && window.SPY_FIGURE) {
+    if (id === SPY_ID) {
       return shot + `<div class="spy-figure">
         <p class="t2">When stocks fell hardest, did bonds still help?</p>
         <p class="meta" style="margin-top:8px">SPY and IEF return indices, 2002-08-01 = 100, log scale. Data through 2026-10-02.</p>
-        ${window.SPY_FIGURE}</div>`;
+        <div class="spy-slot" id="spy-slot">${window.SPY_FIGURE || ''}</div></div>`;
     }
     return shot;
   }
@@ -248,7 +275,8 @@
           </div>
         </div>
       </article>`;
-    document.title = d.title + ' — Xinrui Song';
+    document.title = d.title + ' | Xinrui Song';
+    if (id === SPY_ID) loadSpyFigure();
     return true;
   }
 
@@ -264,21 +292,13 @@
     $$('a', ghost).forEach(a => { if (a.dataset.for === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     $$('.pill a').forEach(a => { const on = a.getAttribute('href') === '#' + cur; if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
-  function spyDetail() { /* no-op since 2026-11-07: the contents list is gone; section ids and #/<project>/<slug> routes remain */
-    if (vDetail.hidden) return;
-    const links = $$('.toc a'); if (!links.length) return;
-    const y = window.scrollY + window.innerHeight * 0.35;
-    let cur = null;
-    $$('.body h2[id]').forEach(h => { if (h.offsetTop <= y) cur = h.id; });
-    links.forEach(a => { if (cur && a.getAttribute('href').endsWith('/' + cur.slice(4))) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-  }
   let spyTick = false;
-  window.addEventListener('scroll', () => { if (!spyTick) { spyTick = true; requestAnimationFrame(() => { spy(); spyDetail(); spyTick = false; }); } }, { passive: true });
+  window.addEventListener('scroll', () => { if (!spyTick) { spyTick = true; requestAnimationFrame(() => { spy(); spyTick = false; }); } }, { passive: true });
 
   /* ---------- router ---------- */
   const vHome = $('#view-home'), vDetail = $('#view-detail');
   let lastHomeScroll = 0, openId = null, navigated = false; /* true after the first in-page navigation: a direct load keeps focus where the browser put it */
-  function route() {
+  function route(byLink) {
     const m = location.hash.match(/^#\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?/);
     if (m && DETAILS[m[1]]) {
       const same = !vDetail.hidden && openId === m[1];
@@ -292,11 +312,11 @@
       }
       const sec = m[2] && document.getElementById('sec-' + m[2]);
       /* a direct link to a section lands on it instantly, after the browser's own fragment scroll */
-      if (sec) { const go = () => { sec.scrollIntoView({ block: 'start', behavior: same ? 'smooth' : 'instant' }); spyDetail(); }; if (same) go(); else setTimeout(go, 0); }
-      else if (!same) window.scrollTo({ top: 0, behavior: 'auto' });
+      sectionScrollY = null;
+      if (sec) { const go = () => { sec.scrollIntoView({ block: 'start', behavior: same ? 'smooth' : 'instant' }); if (!same) sectionScrollY = window.scrollY; }; if (same) go(); else setTimeout(go, 0); }
+      else if (!same) window.scrollTo({ top: 0, behavior: 'instant' });
       /* the element that was activated is hidden now, so move keyboard focus to the page title */
       if (!same && navigated) { const h = $('#detail-root h1'); if (h) h.focus({ preventScroll: true }); }
-      spyDetail();
     } else {
       const wasDetail = !vDetail.hidden;
       vDetail.hidden = true; vHome.hidden = false; ghost.hidden = false; openId = null;
@@ -305,14 +325,28 @@
       const tm = location.hash.match(/^#t\/([a-z]+)/);
       if (tm) { window.scrollTo({ top: 0, behavior: 'auto' }); openTab(tm[1]); }
       if (wasDetail && !tm) {
-        const target = location.hash === '#projects' ? $('#projects') : null;
-        if (target) target.scrollIntoView({ block: 'start' }); else window.scrollTo({ top: lastHomeScroll, behavior: 'auto' });
-        if (target) { const h = $('#projects-h'); h.tabIndex = -1; h.focus({ preventScroll: true }); } /* "All projects" lands keyboard focus on the list heading */
+        /* leaving a project page: a clicked link lands on its section (the brand on the top);
+           the browser's Back button returns to where the reader was on the home page */
+        const id = location.hash.slice(1);
+        const target = byLink && /^[a-z][a-z-]*$/.test(id) && id !== 'top' ? document.getElementById(id) : null;
+        if (target && vHome.contains(target)) {
+          target.scrollIntoView({ block: 'start', behavior: 'instant' });
+          const h = $('h2', target); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } /* keyboard focus follows to the section heading */
+        } else window.scrollTo({ top: byLink && id === 'top' ? 0 : lastHomeScroll, behavior: 'instant' });
       }
       spy();
     }
   }
-  window.addEventListener('hashchange', () => { navigated = true; route(); });
+  /* a hash change within half a second of a click on an in-page link came from that link, not from Back or Forward */
+  let clickAt = -1e9;
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href^="#"]')) clickAt = performance.now(); }, true);
+  window.addEventListener('hashchange', () => { navigated = true; route(performance.now() - clickAt < 500); });
+
+  /* footer "Back to top": on a project page it returns to that page's top instead of leaving for the home page */
+  const toTop = $('.site-footer a[href="#top"]');
+  if (toTop) toTop.addEventListener('click', e => {
+    if (vHome.hidden) { e.preventDefault(); window.scrollTo({ top: 0 }); const h = $('#detail-root h1'); if (h) h.focus({ preventScroll: true }); }
+  });
 
   /* ---------- boot ---------- */
   setTheme(document.documentElement.dataset.theme || 'light');
