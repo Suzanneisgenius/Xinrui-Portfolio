@@ -75,19 +75,22 @@ Fixed (details in the README bullet of the same date):
 2. `spy-figure.js` (480 KB) no longer loads on the home page; it loads when the SPY page opens or its row is pointed at, into a slot that reserves the figure's height.
 3. Hero buttons carried a stray prose-link underline. Portrait reduced from 800px / 140 KB to 384px / 33 KB.
 4. Accessibility: ghost nav and side arrows at readable contrast; theme toggle's accessible name matches its label; 44px hit areas for the header links and quick links; the terminal announces once.
-5. Copy: the terminal About tab now says the same as the About section; four "X rather than Y" turns removed from project copy; the internship page no longer claims that every figure derived from firm data stays private (see open decision 1).
+5. Copy: the terminal About tab now says the same as the About section; four "X rather than Y" turns removed from project copy; the internship page no longer claims that every figure derived from firm data stays private (the owner confirmed the resume figures may be public).
 6. Cleanup: dead `spyDetail()` and unused CSS and data fields removed; `404.html` and a `<noscript>` note added; page titles use `|`.
+
+## Decided on 2026-11-29
+
+- **Internship figures may be public.** The owner confirmed that the resume figures in Experience (Sharpe −0.18 to 1.17, out-of-sample IC +31%, 2 live accounts, a USD ~3.7M strategy) stay on the site. The internship project page itself remains method-only.
+- **The risk monitor is counted as 6 indicators and 4 alert levels everywhere.** The project page now shows "Risk indicators: 6": the five scored rules plus an optional drawdown-breach score, the same six the public demo lists. Keep the Experience bullet and the project page on these numbers.
 
 ## Open decisions (owner only)
 
-1. **Internship figures are public.** Experience shows the resume figures at the owner's instruction (Sharpe −0.18 to 1.17, out-of-sample IC +31%, 2 live accounts, a USD ~3.7M strategy). Confirm that both firms allow them. If not, cut them from the Experience bullets; the project page already stays method-only.
-2. **"6 indicators" against "5 scored rules".** The Experience bullet (from the resume) says the risk dashboard has 6 indicators and 4 alert levels; the project page describes 5 scored rules and four levels. Confirm these count different things, or align them.
-3. **About wording.** "I'm applying to graduate programs in quantitative finance" and the closing sentence about graduate training are drafts awaiting her confirmation. They now appear in the About section and the terminal About tab; change both together.
-4. **CV button.** Needs a public PDF without phone or address at `cv/Xinrui_Song_CV.pdf`, then a third hero button or a quick link.
-5. **Education on the home page.** Coursework lives only in the terminal tab. A short Education section or a GPA line is optional and needs her figures.
-6. **Phone navigation.** Under 760px the pill nav hides; sections are reached by the two hero buttons and by scrolling. A compact menu is possible if she wants one.
-7. **Workbench review.** Suggestions 2 and 3 from her review of the demo never arrived.
-8. **Upstream titles.** The poker sub-pages use an em dash in `<title>`; they are built in the poker repository, so fix there and recopy if wanted.
+1. **About wording.** "I'm applying to graduate programs in quantitative finance" and the closing sentence about graduate training are drafts awaiting her confirmation. They now appear in the About section and the terminal About tab; change both together.
+2. **CV button.** Needs a public PDF without phone or address at `cv/Xinrui_Song_CV.pdf`, then a third hero button or a quick link.
+3. **Education on the home page.** Coursework lives only in the terminal tab. A short Education section or a GPA line is optional and needs her figures.
+4. **Phone navigation.** Under 760px the pill nav hides; sections are reached by the two hero buttons and by scrolling. A compact menu is possible if she wants one.
+5. **Workbench review.** Suggestions 2 and 3 from her review of the demo never arrived.
+6. **Upstream titles.** The poker sub-pages use an em dash in `<title>`; they are built in the poker repository, so fix there and recopy if wanted.
 
 ## Working notes
 

@@ -32,7 +32,10 @@ const DETAILS = {
      stay with the firm. Factor-platform facts (54 futures, five sectors, eight factors, the equal-weight
      result) are the owner's own account of the work; the NAV monitor's method (3/5/10-point slopes,
      the 10-minus-3 growth-rate gap, 0.20 / 0.35 %/day thresholds, five scored rules, post-signal
-     drawdown calibration) is read from the monitor's source. No sample sizes or account figures here. */
+     drawdown calibration) is read from the monitor's source. The count shown is six indicators, the
+     five scored rules plus the optional drawdown-breach score, which matches the resume line on the
+     Experience section (6 indicators, 4 alert levels) and the public demo's rule list. No sample
+     sizes or account figures here. */
   'quant-platform': {
     title: 'Futures Factor Platform and NAV Risk Monitor',
     subtitle: 'Two systems from a summer on an asset-management desk',
@@ -46,7 +49,7 @@ const DETAILS = {
       { label: 'Commodity futures covered', value: '54', note: 'Five sectors; eight fundamental factors tested on the platform.' },
       { label: 'Slope horizons', value: '3 / 5 / 10 days', note: 'Least-squares slope of net value over the trailing points, scaled to percent per day.' },
       { label: 'De-risking thresholds', value: '0.20 / 0.35 %/day', note: 'Growth-rate gap, 10-day slope minus 3-day slope: observe above 0.20, act above 0.35.' },
-      { label: 'Scored rules', value: '5', note: 'Each weighted and calibrated by the drawdown that followed its own signals; rules that did not verify are kept at low weight and labelled.' },
+      { label: 'Risk indicators', value: '6', note: 'Five scored rules and an optional drawdown-breach score, mapped to four alert levels. Each rule is weighted and calibrated by the drawdown that followed its own signals; rules that did not verify are kept at low weight and labelled.' },
     ],
     sections: [
       [
@@ -59,7 +62,7 @@ const DETAILS = {
       ],
       [
         '03 · NAV risk monitor',
-        'The monitor is my own design. For each day it fits a least-squares line to the last 3, 5 and 10 net-value points and reads the slope as a growth rate in percent per day. The core measure is the gap between the 10-day and the 3-day slope: how much slower the account is growing now than over the past two weeks. Two thresholds turn that gap into a decision. Above 0.20 percent per day the account is on watch and the desk is told to think about locking in gains; above 0.35, or above 0.20 with the 3-day slope already negative, the monitor calls for a reduction. Four further rules add to a score: margin pressure rising while net value stalls, a loss taken at high margin usage, a new high whose 3-day slope has already dropped below the 5- and 10-day slopes, and volatility entering the account’s own top decile on a down day. The score maps to four levels, and only the top level says reduce. Every rule was calibrated the same way, by the worst drawdown in the days after its signals against the all-days baseline, and the two rules that did not separate from the baseline were kept at low weight and labelled as unverified on the page itself.'
+        'The monitor is my own design. For each day it fits a least-squares line to the last 3, 5 and 10 net-value points and reads the slope as a growth rate in percent per day. The core measure is the gap between the 10-day and the 3-day slope: how much slower the account is growing now than over the past two weeks. Two thresholds turn that gap into a decision. Above 0.20 percent per day the account is on watch and the desk is told to think about locking in gains; above 0.35, or above 0.20 with the 3-day slope already negative, the monitor calls for a reduction. Four further rules add to a score: margin pressure rising while net value stalls, a loss taken at high margin usage, a new high whose 3-day slope has already dropped below the 5- and 10-day slopes, and volatility entering the account’s own top decile on a down day. A sixth indicator, an optional drawdown breach, adds to the score once the account falls past a set threshold. The score from these six indicators maps to four alert levels, and only the top level says reduce. Every rule was calibrated the same way, by the worst drawdown in the days after its signals against the all-days baseline, and the two rules that did not separate from the baseline were kept at low weight and labelled as unverified on the page itself.'
       ],
       [
         '04 · System design',
