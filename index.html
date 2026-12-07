@@ -66,7 +66,7 @@
 
       <template id="tab-about"><span class="prompt">&gt; open about</span>
 
-I’m a Mathematics student at UT Austin with minors in Statistics and Data Science, graduating in December 2026. I’m applying to graduate programs in quantitative finance.
+I’m a Mathematics student at UT Austin with a minor in Statistics and Data Science, graduating in December 2026. I’m applying to graduate programs in quantitative finance.
 
 I’m drawn to quantitative research, especially trading strategies, portfolio risk, and model validation. Most of my work comes back to one question: how far can a model’s output be trusted?
 
@@ -75,10 +75,8 @@ My goal is to work as a quantitative researcher. I’m looking for graduate trai
       <template id="tab-education"><span class="prompt">&gt; open education</span>
 
 - B.S. Mathematics, The University of Texas at Austin, December 2026
-- Minors: Statistics; Data Science
+- Minor: Statistics and Data Science
 - Certificate: Programming and Computing
-- Mathematics: Probability I, Introduction to Stochastic Processes (highest overall grade in class, spring 2025), Linear Algebra and Matrix Theory, Differential Equations with Linear Algebra, Applied Statistics; in progress: Real Analysis, Multivariable Calculus, Elements of Statistics
-- Computing: Machine Learning, Elements of Software Design, Elements of Data Science, Elements of Databases (in progress)
 - Methods: factor evaluation (IC/ICIR, quintile backtests, attribution), rolling out-of-sample validation with look-ahead controls, Monte Carlo and absorbing-boundary simulation, Bayesian uncertainty propagation, moving-block bootstrap, Newey-West inference, regularized regression, nested and grouped cross-validation
 - Tools: Python (NumPy, pandas, SciPy, statsmodels, scikit-learn), R, SQL, JavaScript, Plotly, Dash, Git</template>
 
@@ -102,8 +100,8 @@ My goal is to work as a quantitative researcher. I’m looking for graduate trai
           </header>
           <ul>
             <li>Cut a daily 30-minute manual data check to 1–2 minutes for 3 researchers by building the firm’s first Python backtesting platform (54 commodity futures, 5 sectors) with automated checks and alerts.</li>
-            <li>Showed with IC/ICIR and quintile backtests that equal-weight voting across 8 supply-and-demand signals lost to the best single signal in all 5 sectors; introduced ICIR/Sharpe-based weights.</li>
-            <li>Improved a multifactor futures strategy using LSTM-based signal combination, raising Sharpe (return per unit of risk) from −0.18 to 1.17 over the same test period and out-of-sample IC (how closely forecasts track later returns on unseen data) by 31%.</li>
+            <li>Showed with IC/ICIR and quintile backtests that equal-weight voting across 8 supply-and-demand signals lost to the best single signal in all 5 sectors. Reweighting the signals on past risk-adjusted performance raised out-of-sample IC (how closely forecasts track later returns on unseen data) by 31% over equal-weight voting.</li>
+            <li>In parallel, trained an LSTM to combine the same signals. On the same held-out test period it reached a Sharpe ratio (return per unit of risk) of 1.17, against −0.18 for equal-weight voting and 1.01 for the inventory signal alone.</li>
             <li>Engineered a risk dashboard for 2 live accounts (6 indicators, 4 alert levels) with thresholds set from each account’s own history; handed it over to the business and IT teams with documentation.</li>
           </ul>
           <p class="more"><a href="#/quant-platform">Read the project page</a></p>
@@ -161,7 +159,7 @@ My goal is to work as a quantitative researcher. I’m looking for graduate trai
       <h2 id="about-h" class="t2">About</h2>
       <div class="grid">
         <div class="stack">
-          <p class="lede">I’m a Mathematics student at UT Austin with minors in Statistics and Data Science, graduating in December 2026. I’m applying to graduate programs in quantitative finance.</p>
+          <p class="lede">I’m a Mathematics student at UT Austin with a minor in Statistics and Data Science, graduating in December 2026. I’m applying to graduate programs in quantitative finance.</p>
           <p>Most of my work comes back to one question: how far can a model’s output be trusted? A backtest, a risk estimate and a forecast each carry error. I want to know where that error comes from and how large it is before anyone acts on the number.</p>
           <p>In summer 2026 I was a quantitative research intern at Guangzhou Futures. I built a factor research platform covering 54 commodity futures, with signal formation and execution timestamped separately so a backtest cannot use information from the future. I also designed a net-value risk monitor for the desk’s accounts. It reads the slope of an account’s equity curve and turns it into graded de-risking alerts, and each alert rule was calibrated against the drawdowns that followed its own signals.</p>
           <p>The summer before, as a quantitative research intern at China Everbright Securities, I traced why most of the price records behind a small-cap strategy were unusable and built checks that raised the usable share from 25% to 45%. Earlier, at ByteDance, I worked as a data analyst on user growth. I still start every project by checking the data.</p>
