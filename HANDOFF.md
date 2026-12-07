@@ -89,13 +89,13 @@ Fixed (details in the README bullet of the same date):
 - **One minor:** Statistics and Data Science (UT's SDS minor). Write "a minor in Statistics and Data Science", never "minors".
 - **No coursework on the site.** Do not add course lists back.
 - **The China Everbright 41% figure stays** on the site, although the resume dropped it.
+- **Guangzhou Futures dates are the employment period: May 2026 – Aug 2026.** She joined in late May and spent the first week in training. The site keeps May; her future resumes use May too. One earlier resume said June, which understates and needs no correction.
 
 ## Open decisions (owner only)
 
 1. **About wording.** "I'm applying to graduate programs in quantitative finance" and the closing sentence about graduate training are drafts awaiting her confirmation. They now appear in the About section and the terminal About tab; change both together.
 2. **CV button.** Needs a public PDF without phone or address at `cv/Xinrui_Song_CV.pdf`, then a third hero button or a quick link.
 3. **Education on the home page.** The owner removed the coursework from the site on 2026-12-06; the Education tab keeps degree, minor, certificate, methods and tools. A short Education section or a GPA line is optional and needs her approval.
-7. **Guangzhou start month.** The site says May 2026 and her current resume says June 2026. Ask the owner which is right, then change one of them.
 4. **Phone navigation.** Under 760px the pill nav hides; sections are reached by the two hero buttons and by scrolling. A compact menu is possible if she wants one.
 5. **Workbench review.** Suggestions 2 and 3 from her review of the demo never arrived.
 6. **Upstream titles.** The poker sub-pages use an em dash in `<title>`; they are built in the poker repository, so fix there and recopy if wanted.
